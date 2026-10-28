@@ -1,0 +1,109 @@
+{
+  "categories": [
+    {
+      "id": "preserved-flowers",
+      "name": "Preserved flowers",
+      "slug": "preserved-flowers",
+      "active": true
+    },
+    {
+      "id": "curated-hampers",
+      "name": "Curated hampers",
+      "slug": "curated-hampers",
+      "active": true
+    },
+    {
+      "id": "personalised-keepsakes",
+      "name": "Personalised keepsakes",
+      "slug": "personalised-keepsakes",
+      "active": true
+    }
+  ],
+  "products": [],
+  "orders": [
+    {
+      "id": "36f307a2-71a5-4ded-8a49-4421b392193a",
+      "orderNumber": "KLC-20261028-0001",
+      "customer": {
+        "name": "Suite Customer",
+        "phone": "8770554290"
+      },
+      "items": [
+        {
+          "productId": "suite-bloom-1793213293083",
+          "productName": "Suite Bloom",
+          "quantity": 2,
+          "price": 1300,
+          "subtotal": 2600
+        }
+      ],
+      "subtotal": 2600,
+      "deliveryCharge": 100,
+      "total": 2700,
+      "paymentMethod": "pending",
+      "paymentStatus": "pending",
+      "status": "Pending",
+      "createdAt": "2026-10-28T18:48:13.087Z"
+    },
+    {
+      "id": "e6318764-e94e-4d51-b774-054bbe8fdf09",
+      "orderNumber": "KLC-20261028-0002",
+      "customer": {
+        "name": "Suite Customer",
+        "phone": "8770554290"
+      },
+      "items": [
+        {
+          "productId": "suite-bloom-1793213352941",
+          "productName": "Suite Bloom",
+          "quantity": 2,
+          "price": 1300,
+          "subtotal": 2600
+        }
+      ],
+      "subtotal": 2600,
+      "deliveryCharge": 100,
+      "total": 2700,
+      "paymentMethod": "pending",
+      "paymentStatus": "pending",
+      "status": "Pending",
+      "createdAt": "2026-10-28T18:49:12.945Z"
+    },
+    {
+      "id": "9098ca1f-425e-4830-8647-cae18e2e537b",
+      "orderNumber": "KLC-20261028-0003",
+      "customer": {
+        "name": "Suite Customer",
+        "phone": "8770554290"
+      },
+      "items": [
+        {
+          "productId": "suite-bloom-1793213381868",
+          "productName": "Suite Bloom",
+          "quantity": 2,
+          "price": 1300,
+          "subtotal": 2600
+        }
+      ],
+      "subtotal": 2600,
+      "deliveryCharge": 100,
+      "total": 2700,
+      "paymentMethod": "pending",
+      "paymentStatus": "pending",
+      "status": "Pending",
+      "createdAt": "2026-10-28T18:49:41.871Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "dd1e4f04-62bd-4b92-9b75-e76651113751",
+      "userId": "KLCU-MVSGW89V",
+      "email": "owner@kalakari.test",
+      "name": "Kalakari Owner",
+      "role": "admin",
+      "passwordHash": "52c67aff5ed5590fd987d228ee1549e7:96c2aaba332cc280e8aaff6d7cb501bf5880fc939c30df867b76367684b0a73b65b712a84eb76fc18d3a8937bbd52815a6182cbcb19551246a6ea1122ddeb6f5",
+      "createdAt": "2026-10-28T18:48:13.053Z"
+    }
+  ],
+  "resetTokens": []
+}
