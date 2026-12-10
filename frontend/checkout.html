@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Checkout for your Kalakari Creation order." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f8f5ef" />
+    <title>Checkout | Kalakari Creation</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="checkout">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="announcement">Handmade with care in Jabalpur <span>·</span> Personalised gifting now open</div>
+
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Kalakari Creation home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span><strong>Kalakari</strong><small>CREATION</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a data-nav="shop" href="/shop">Shop</a>
+        <a data-nav="about" href="/about">Our story</a>
+        <a href="/#process">How it works</a>
+        <a data-nav="contact" href="/contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-button" href="/shop#search" aria-label="Search products"><span aria-hidden="true">⌕</span></a>
+        <a class="cart-button" href="/cart" aria-label="Bag">Bag <span class="cart-count">0</span></a>
+        <button class="menu-button" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" data-action="menu"><span aria-hidden="true">☰</span></button>
+      </div>
+    </header>
+
+    <main id="main" class="page">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/cart">Bag</a><span aria-hidden="true">/</span><span aria-current="page">Checkout</span></nav>
+      <div class="page-heading">
+        <p class="eyebrow">Nearly there</p>
+        <h1>Checkout</h1>
+      </div>
+      <div id="checkout-notice"></div>
+      <div class="checkout-layout" id="checkout-view" hidden>
+        <form class="checkout-form" id="checkout-form" novalidate>
+          <div class="form-error" id="form-error" role="alert" tabindex="-1" hidden></div>
+
+          <fieldset class="checkout-section">
+            <legend><span class="step">1</span> Your details</legend>
+            <div class="field"><label for="field-name">Full name</label><input id="field-name" name="name" aria-describedby="name-error" autocomplete="name" required maxlength="120" /><small class="field-error" id="name-error"></small></div>
+            <div class="field"><label for="field-phone">Phone / WhatsApp</label><input id="field-phone" name="phone" aria-describedby="phone-hint phone-error" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile number" /><small class="field-hint" id="phone-hint">We’ll confirm your order on this number.</small><small class="field-error" id="phone-error"></small></div>
+            <div class="field"><label for="field-email">Email <span class="muted">(optional)</span></label><input id="field-email" name="email" aria-describedby="email-error" type="email" autocomplete="email" maxlength="200" /><small class="field-error" id="email-error"></small></div>
+          </fieldset>
+
+          <fieldset class="checkout-section">
+            <legend><span class="step">2</span> Delivery address</legend>
+            <div class="field"><label for="field-address">Address</label><textarea id="field-address" name="address" aria-describedby="address-error" rows="3" autocomplete="street-address" required maxlength="500" placeholder="House / flat, street, area, landmark"></textarea><small class="field-error" id="address-error"></small></div>
+            <div class="field-row">
+              <div class="field"><label for="field-city">City</label><input id="field-city" name="city" aria-describedby="city-error" autocomplete="address-level2" required maxlength="100" /><small class="field-error" id="city-error"></small></div>
+              <div class="field"><label for="field-pincode">PIN code</label><input id="field-pincode" name="pincode" aria-describedby="pincode-error" inputmode="numeric" autocomplete="postal-code" required maxlength="6" pattern="[0-9]{6}" /><small class="field-error" id="pincode-error"></small></div>
+            </div>
+            <div class="field"><label for="field-state">State</label>
+              <select id="field-state" name="state" autocomplete="address-level1" required aria-describedby="state-error">
+                <option value="">Choose a state</option>
+                <option>Andaman and Nicobar Islands</option>
+                <option>Andhra Pradesh</option>
+                <option>Arunachal Pradesh</option>
+                <option>Assam</option>
+                <option>Bihar</option>
+                <option>Chandigarh</option>
+                <option>Chhattisgarh</option>
+                <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                <option>Delhi</option>
+                <option>Goa</option>
+                <option>Gujarat</option>
+                <option>Haryana</option>
+                <option>Himachal Pradesh</option>
+                <option>Jammu and Kashmir</option>
+                <option>Jharkhand</option>
+                <option>Karnataka</option>
+                <option>Kerala</option>
+                <option>Ladakh</option>
+                <option>Lakshadweep</option>
+                <option>Madhya Pradesh</option>
+                <option>Maharashtra</option>
+                <option>Manipur</option>
+                <option>Meghalaya</option>
+                <option>Mizoram</option>
+                <option>Nagaland</option>
+                <option>Odisha</option>
+                <option>Puducherry</option>
+                <option>Punjab</option>
+                <option>Rajasthan</option>
+                <option>Sikkim</option>
+                <option>Tamil Nadu</option>
+                <option>Telangana</option>
+                <option>Tripura</option>
+                <option>Uttar Pradesh</option>
+                <option>Uttarakhand</option>
+                <option>West Bengal</option>
+              </select>
+              <small class="field-error" id="state-error"></small>
+            </div>
+          </fieldset>
+
+          <fieldset class="checkout-section">
+            <legend><span class="step">3</span> Payment</legend>
+            <div class="payment-options" id="payment-options">
+              <label class="payment-option"><input type="radio" name="paymentMethod" value="cod" checked /><span><strong>Cash on delivery</strong><small>Pay in cash when your order arrives.</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="checkout-section">
+            <legend><span class="step">4</span> Anything else? <span class="muted">(optional)</span></legend>
+            <label class="field"><span class="visually-hidden">Order notes</span><textarea id="field-notes" name="notes" rows="3" maxlength="1000" placeholder="Delivery date you need it by, gate code, or anything we should know"></textarea></label>
+          </fieldset>
+
+          <!-- Spam trap: hidden from people, filled in by bots. Orders that fill it in are refused. -->
+          <div class="trap" aria-hidden="true"><label for="field-kc-check">Leave this empty</label><input id="field-kc-check" name="kc_check" type="text" tabindex="-1" autocomplete="off" /></div>
+          <button class="button button-dark place-order" type="submit" id="place-order">Place order</button>
+          <p class="muted small">By placing your order you agree to be contacted on WhatsApp or phone about it. Your details are used only for this order.</p>
+        </form>
+        <aside class="bag-summary checkout-summary" id="checkout-summary" aria-labelledby="summary-heading"></aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">K</span><span><strong>Kalakari</strong><small>CREATION</small></span></a><p>Handmade pieces for<br />meaningful moments.</p></div>
+      <div class="footer-links"><div><strong>Explore</strong><a href="/shop">Shop all</a><a href="/about">Our story</a><a href="/#process">How it works</a><a href="/contact">Contact</a></div><div><strong>Say hello</strong><a href="mailto:paribhagwani66@gmail.com">Email us</a><a href="https://instagram.com/kalakriti_by_pari" rel="noopener">Instagram</a><a href="https://wa.me/918770554290" rel="noopener">WhatsApp</a></div></div>
+      <div class="footer-bottom"><span>© 2026 Kalakari Creation</span><span>Made with feeling in Jabalpur</span></div>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="/js/app.js"></script>
+    <script src="/js/checkout.js"></script>
+  </body>
+</html>

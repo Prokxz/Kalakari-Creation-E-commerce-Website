@@ -3,4 +3,5 @@
 .env.*
 !.env.example
 node_modules/
-backend/.test-data.json
+.data/
+.vercel/

@@ -1,13 +1,17 @@
 {
   "name": "kalakari-creation",
   "private": true,
-  "version": "0.1.0",
-  "description": "Testing-phase storefront and local backend for Kalakari Creation.",
+  "version": "0.2.0",
+  "description": "Kalakari Creation storefront, admin panel and API (vanilla JS + Vercel + Supabase).",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "npm run test:backend && npm run test:frontend",
-    "test:backend": "node --test backend/server.test.js tests/auth.test.js",
-    "test:frontend": "node --test tests/frontend-smoke.test.js tests/api-integration.test.js",
-    "start:api": "node backend/server.js",
-    "start:frontend": "python3 -m http.server 4173 --directory frontend"
+    "dev": "node scripts/dev-server.js",
+    "test": "node --test tests/*.test.js",
+    "test:api": "node --test tests/api.test.js tests/admin.test.js tests/auth.test.js tests/api-integration.test.js tests/supabase-store.test.js tests/seo.test.js tests/check-site.test.js",
+    "test:frontend": "node --test tests/frontend-smoke.test.js",
+    "test:staging": "node --test tests/api-integration.test.js",
+    "check:site": "node scripts/check-site.js"
   }
 }

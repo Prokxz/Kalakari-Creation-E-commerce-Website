@@ -3,42 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin preview | Kalakari Creation</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin | Kalakari Creation</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/styles.css" />
-    <link rel="stylesheet" href="./admin.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/admin/admin.css" />
   </head>
   <body class="admin-body">
-    <header class="admin-header">
-      <a class="brand" href="../"><span class="brand-mark">K</span><span><strong>Kalakari</strong><small>CREATION</small></span></a>
-      <div class="admin-header-actions"><span class="testing-pill">Testing mode</span><a href="../">View storefront ↗</a><button id="logout-button" class="link-button hidden">Log out</button></div>
-    </header>
-    <main class="admin-main">
-      <section id="login-view" class="login-card">
-        <p class="eyebrow">Owner workspace</p><h1>Welcome back.</h1><p>Sign in to manage your testing catalogue. This is a local preview only; no production data is connected.</p>
-        <form id="login-form"><label>User ID or email<input id="login-identifier" value="owner@kalakari.test" required /></label><label>Password<input id="login-password" type="password" placeholder="Enter password" required /></label><button class="button button-dark" type="submit">Enter admin <span>→</span></button><small>Testing owner password: <code>kalakari-test</code></small><button type="button" class="link-button" id="reset-request-button">Forgot password?</button><p id="login-error" class="form-error"></p><p id="reset-message" class="form-success"></p></form>
-      </section>
-      <section id="admin-view" class="hidden">
-        <div class="admin-title-row"><div><p class="eyebrow">Catalogue management</p><h1>Your products.</h1><p class="admin-intro">Add every detail customers need, from colours and sizes to stock and made-to-order status.</p></div><button id="new-product-button" class="button button-dark">Add product <span>+</span></button></div>
-        <div class="admin-stats"><div><span>Total products</span><strong id="total-products">0</strong></div><div><span>Active products</span><strong id="active-products">0</strong></div><div><span>Low stock</span><strong id="low-stock-products">0</strong></div></div>
-        <div class="admin-layout">
-          <section class="panel product-list-panel"><div class="panel-heading"><div><p class="eyebrow">Your catalogue</p><h2>All products</h2></div><select id="product-filter" aria-label="Filter products"><option value="all">All products</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div><div id="product-list" class="product-list"></div></section>
-          <section class="panel editor-panel"><div class="panel-heading"><div><p class="eyebrow">Product details</p><h2 id="editor-title">Add a product</h2></div><button id="cancel-button" class="link-button">Clear</button></div><form id="product-form">
-            <input id="product-id" type="hidden" />
-            <div class="form-grid"><label>Product name *<input id="product-name" required placeholder="e.g. Bloom Box" /></label><label>Category *<input id="product-category" required placeholder="e.g. Preserved flowers" /></label></div>
-            <label>Description<textarea id="product-description" rows="3" placeholder="Tell customers what makes this piece special"></textarea></label>
-            <div class="form-grid three"><label>Price (₹) *<input id="product-price" type="number" min="0" step="1" required placeholder="1499" /></label><label>Compare price (₹)<input id="product-compare-price" type="number" min="0" step="1" placeholder="1799" /></label><label>Stock *<input id="product-stock" type="number" min="0" step="1" required placeholder="10" /></label></div>
-            <div class="form-grid"><label>Colours <input id="product-colours" placeholder="Rose, Ivory, Sage" /><small>Separate options with commas.</small></label><label>Sizes <input id="product-sizes" placeholder="Small, Medium, Large" /><small>Leave blank if not applicable.</small></label></div>
-            <div class="form-grid"><label>SKU<input id="product-sku" placeholder="KLC-BLOOM-001" /></label><label>Image URL<input id="product-image" type="url" placeholder="https://..." /></label></div>
-            <div class="checkbox-grid"><label><input id="product-active" type="checkbox" checked /> Active in storefront</label><label><input id="product-featured" type="checkbox" /> Featured product</label><label><input id="product-customizable" type="checkbox" /> Customers can personalise</label><label><input id="product-made-to-order" type="checkbox" /> Made to order</label></div>
-            <p id="form-error" class="form-error"></p><div class="form-actions"><button type="submit" class="button button-dark">Save product <span>✓</span></button><button type="button" id="delete-button" class="button danger-button hidden">Delete product</button></div>
-          </form></section>
+    <section id="login-view" class="login-screen" hidden>
+      <div class="login-card">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">K</span><span><strong>Kalakari</strong><small>CREATION</small></span></a>
+        <p class="eyebrow">Owner workspace <span class="testing-pill">Testing mode</span></p>
+        <h1>Welcome back.</h1>
+
+        <form id="login-form" novalidate>
+          <div class="field"><label for="login-identifier">Email or user ID</label><input id="login-identifier" name="identifier" autocomplete="username" required /></div>
+          <div class="field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required /></div>
+          <p class="testing-hint">Testing login: <code>owner@kalakari.test</code> / <code>kalakari-test</code></p>
+          <p id="login-error" class="form-message error" role="alert"></p>
+          <p id="login-message" class="form-message success" role="status"></p>
+          <button class="button button-dark" type="submit">Log in <span aria-hidden="true">→</span></button>
+          <button class="text-button" type="button" id="forgot-button">Forgot password?</button>
+        </form>
+
+        <form id="reset-form" novalidate hidden>
+          <div class="field"><label for="reset-password">New password</label><input id="reset-password" name="password" type="password" autocomplete="new-password" minlength="8" required /></div>
+          <div class="field"><label for="reset-confirm">Type it again</label><input id="reset-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" required /></div>
+          <p id="reset-message" class="form-message" role="status"></p>
+          <button class="button button-dark" type="submit">Save new password</button>
+        </form>
+      </div>
+    </section>
+
+    <div id="app-view" class="admin-app" hidden>
+      <header class="admin-topbar">
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-controls="admin-nav"><span aria-hidden="true">☰</span></button>
+        <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">K</span><span><strong>Kalakari</strong><small>ADMIN</small></span></a>
+        <span class="testing-pill">Testing mode</span>
+        <div class="topbar-actions">
+          <a href="/" target="_blank" rel="noopener">View shop ↗</a>
+          <span id="admin-user" class="muted"></span>
+          <button id="logout-button" class="text-button" type="button">Log out</button>
         </div>
-      </section>
-    </main>
+      </header>
+      <nav class="admin-nav" id="admin-nav" aria-label="Admin">
+        <a href="#/" data-nav="">Dashboard</a>
+        <a href="#/orders" data-nav="orders">Orders</a>
+        <a href="#/products" data-nav="products">Products</a>
+        <a href="#/categories" data-nav="categories">Categories</a>
+        <a href="#/customers" data-nav="customers">Customers</a>
+        <a href="#/settings" data-nav="settings">Settings</a>
+      </nav>
+      <main id="view" class="admin-view" tabindex="-1"></main>
+    </div>
+
     <div id="admin-toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="./admin.js"></script>
+    <script src="/admin/js/core.js"></script>
+    <script src="/admin/js/dashboard.js"></script>
+    <script src="/admin/js/orders.js"></script>
+    <script src="/admin/js/products.js"></script>
+    <script src="/admin/js/categories.js"></script>
+    <script src="/admin/js/customers.js"></script>
+    <script src="/admin/js/settings.js"></script>
   </body>
 </html>
