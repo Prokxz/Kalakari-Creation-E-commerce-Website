@@ -1,6 +1,6 @@
 # Kalakari Creation
 
-Storefront, admin panel and API for Kalakari Creation, a handmade-gifting business in Jabalpur. It is built with vanilla HTML/CSS/JavaScript, Vercel serverless functions and Supabase, as set out in the [developer handoff](docs/Prokxz_Kalakari_Creation_Developer_Handoff.pdf).
+Storefront, admin-panel and API for Kalakari Creation, a handmade-gifting business in Jabalpur. It is built with vanilla HTML/CSS/JavaScript, Vercel serverless functions and Supabase, as set out in the [developer handoff](docs/Prokxz_Kalakari_Creation_Developer_Handoff.pdf).
 
 **Status:** Ready for staging and launch (Phase 6 of the V1 delivery plan). The shop takes orders (cash on delivery or UPI), the owner runs it from `/admin/`, and the site is ready for search engines and link previews. Launch is waiting on the client: the real catalogue and photos, policy pages, the domain and confirmed contact details. [docs/LAUNCH.md](docs/LAUNCH.md) has the launch steps and where each Definition of Done item stands.
 
