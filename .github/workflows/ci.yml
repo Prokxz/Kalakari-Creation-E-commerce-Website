@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, starting]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: Check for committed secrets
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$'; then
+            echo "An .env file is committed. Remove it and rotate its keys." && exit 1
+          fi
+          if git grep -nE 'service_role|eyJhbGciOi' -- ':!docs' ':!.env.example' ':!api/_lib/store-supabase.js' ':!database/schema.sql' ':!.github'; then
+            echo "Possible Supabase key in the repository." && exit 1
+          fi
